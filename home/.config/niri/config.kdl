@@ -283,8 +283,6 @@ environment {
     ELECTRON_OZONE_PLATFORM_HINT "auto"
 }
 
-spawn-at-startup "insync" "start"
-
 // Animation settings.
 // The wiki explains how to configure individual animations:
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Animations
