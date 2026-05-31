@@ -86,7 +86,7 @@ input {
     mode "1920x1080@120.030"
 
     // You can use integer or fractional scale, for example use 1.5 for 150% scale.
-    scale 2
+    scale 1.25
 
     // Transform allows to rotate the output counter-clockwise, valid values are:
     // normal, 90, 180, 270, flipped, flipped-90, flipped-180 and flipped-270.
@@ -104,8 +104,9 @@ input {
     position x=1280 y=0
 }
 
-output "DP-1" {
+output "DP-3" {
     position x=0 y=0
+    scale 1.3
 }
 
 output "DP-2" {
@@ -363,7 +364,7 @@ binds {
     // Example volume keys mappings for PipeWire & WirePlumber.
     // The allow-when-locked=true property makes them work even when the session is locked.
     XF86AudioRaiseVolume allow-when-locked=true { spawn "~/.i3/volume" "+5"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn "/.i3/volume" "-5"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "~/.i3/volume" "-5"; }
     XF86AudioMute        allow-when-locked=true { spawn "~/.i3/volume" "0"; }
     // XF86AudioMicMute     allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
 
