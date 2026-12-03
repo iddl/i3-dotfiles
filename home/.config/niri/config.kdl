@@ -11,6 +11,9 @@
 
 input {
 
+    // Let logind handle the power button (HandlePowerKey=poweroff) instead of niri suspending.
+    disable-power-key-handling
+
     mod-key "Alt"
     mod-key-nested "Super"
 
@@ -104,9 +107,9 @@ input {
     position x=1280 y=0
 }
 
-output "DP-3" {
+output "DP-2" {
     position x=0 y=0
-    scale 1.3
+    scale 1.30
 }
 
 output "DP-2" {
@@ -264,6 +267,7 @@ layout {
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
 // spawn-at-startup "alacritty" "-e" "fish"
+spawn-at-startup "/usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1"
 
 // Uncomment this line to ask the clients to omit their client-side decorations if possible.
 // If the client will specifically ask for CSD, the request will be honored.
@@ -353,7 +357,7 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
-    Mod+Return { spawn "gnome-terminal"; }
+    Mod+Return { spawn "ghostty"; }
     Ctrl+Space { spawn "fuzzel"; }
     Super+Alt+L { spawn "swaylock"; }
 
@@ -565,6 +569,7 @@ binds {
     // Mod+Shift+Space { switch-layout "prev"; }
 
     Print { screenshot; }
+    Ctrl+Shift+F4 { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
 
